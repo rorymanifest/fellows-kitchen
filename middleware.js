@@ -1,8 +1,9 @@
 // Password gate for the Fellows Bakery website (Vercel Routing Middleware).
 //
 // Runs on Vercel before every page request. Until a visitor enters the
-// correct password, they are sent to /coming-soon.html. The password lives
+// correct password, they are sent to /coming-soon. The password lives
 // in the SITE_PASSWORD environment variable in Vercel, never in this file.
+// Clean URLs are on (see vercel.json), so pages are served without ".html".
 //
 // - To LAUNCH the site publicly: delete SITE_PASSWORD in Vercel and redeploy.
 // - To CHANGE the password: edit SITE_PASSWORD in Vercel and redeploy.
@@ -15,7 +16,7 @@ export const config = {
 
 const COOKIE = 'fellows_access';
 const THIRTY_DAYS = 60 * 60 * 24 * 30;
-const COMING_SOON = '/coming-soon.html';
+const COMING_SOON = '/coming-soon';
 
 // The cookie stores a hash of the password, not the password itself.
 async function tokenFor(password) {
@@ -50,7 +51,7 @@ export default async function middleware(request) {
   }
 
   // The Coming Soon page is always viewable.
-  if (pathname === COMING_SOON || pathname === '/coming-soon') return;
+  if (pathname === COMING_SOON || pathname === '/coming-soon.html') return;
 
   // Let visitors through if they already entered the right password.
   const cookies = request.headers.get('cookie') || '';
