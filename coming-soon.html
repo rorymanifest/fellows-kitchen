@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coming Soon | Fellows Bakery</title>
+  <meta name="description" content="The new Fellows Bakery bread school website is coming soon.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="/images/logo-black.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .soon {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      color: var(--white);
+      background: #222 url('/images/hero.jpg') center / cover no-repeat;
+    }
+    .soon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.25) 100%),
+        linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 45%);
+    }
+    .soon > * { position: relative; }
+    .soon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+    }
+    .soon-top img { height: 84px; width: auto; filter: invert(1); }
+    .soon-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .soon-content { max-width: 680px; }
+    .soon .badge { margin-bottom: 24px; }
+    .soon h1 { color: var(--white); margin-bottom: 20px; }
+    .soon h1 span { color: rgba(255, 255, 255, 0.62); }
+    .soon-lead {
+      font-size: var(--text-18);
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .unlock {
+      max-width: 460px;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .unlock label {
+      display: block;
+      font-size: var(--text-14);
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .unlock-row { display: flex; gap: 8px; }
+    .unlock input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: var(--text-16);
+      color: var(--black);
+      background: var(--white);
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+    }
+    .unlock input:focus { outline: 2px solid var(--white); outline-offset: 2px; }
+    .unlock .btn { border: 0; }
+    .unlock-error {
+      display: none;
+      margin-top: 12px;
+      font-size: var(--text-14);
+      color: var(--white);
+      font-weight: 500;
+    }
+    .has-error .unlock-error { display: block; }
+    .has-error .unlock input { outline: 2px solid #ffffff; }
+
+    .soon-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px 32px;
+      padding-top: 24px;
+      padding-bottom: 28px;
+      background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)) var(--gutter) 0 / calc(100% - var(--gutter) * 2) 1px no-repeat;
+      font-size: var(--text-14);
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .soon-foot address { font-style: normal; display: flex; flex-wrap: wrap; gap: 6px 24px; }
+    .soon-foot a { color: var(--white); }
+    .soon-foot a:hover { text-decoration: underline; }
+    .soon-social { display: flex; gap: 20px; }
+
+    @media (max-width: 720px) {
+      .soon-top img { height: 64px; }
+      .unlock-row { flex-direction: column; }
+      .unlock .btn { width: 100%; padding: 15px 20px; }
+      .soon-foot { flex-direction: column; }
+      .soon-foot address { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="soon">
+    <header class="container soon-top">
+      <img src="/images/logo-black.png" alt="Fellows Bakery" width="800" height="578">
+    </header>
+
+    <main class="container soon-main">
+      <div class="soon-content">
+        <span class="badge badge-light"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>Coming soon</span>
+        <h1 class="type-h1">Our New Website Is <span>Almost Ready</span></h1>
+        <p class="soon-lead">We&rsquo;re putting the finishing touches to the new Fellows Bakery bread school website. In the meantime, get in touch or follow us for updates.</p>
+
+        <form class="unlock" method="post" action="/unlock" id="unlock">
+          <label for="password">Have a preview password?</label>
+          <div class="unlock-row">
+            <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" required>
+            <button type="submit" class="btn btn-light">Enter Site<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+          </div>
+          <p class="unlock-error" role="alert">That password isn&rsquo;t right. Please try again.</p>
+        </form>
+      </div>
+    </main>
+
+    <footer class="container soon-foot">
+      <address>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Bowders+Farm+Haywards+Heath+Road+Balcombe+RH17+6QH" target="_blank" rel="noopener">Bowders Farm, Haywards Heath Road, Balcombe, West Sussex RH17 6QH</a>
+        <a href="tel:+441444891673">01444 891673</a>
+        <a href="mailto:Fellowsenquiries@outlook.com">Fellowsenquiries@outlook.com</a>
+      </address>
+      <div class="soon-social">
+        <a href="https://www.instagram.com/fellows.kitchen/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/fellowsbakeryardingly" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Show the error message after a wrong password
+    if (new URLSearchParams(location.search).has('error')) {
+      document.getElementById('unlock').classList.add('has-error');
+      document.getElementById('password').focus();
+    }
+  </script>
+</body>
+</html>
