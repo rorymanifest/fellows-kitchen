@@ -6,7 +6,6 @@ settings:
     merge: true
   commit:
     identity: user            # saves show the editor's own name and email
-    allowCustomMessage: true  # editors can add a short note when saving
 
 media:
   - name: images
