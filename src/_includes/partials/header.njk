@@ -1,0 +1,36 @@
+{%- set navItems = [
+  { key: "home", url: "/", label: site.menu.home },
+  { key: "about", url: "/our-story", label: site.menu.about },
+  { key: "workshops", url: "/workshops", label: site.menu.workshops },
+  { key: "vouchers", url: "/vouchers", label: site.menu.vouchers },
+  { key: "contact", url: "/contact", label: site.menu.contact }
+] -%}
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="{{ site.name }} home">
+        <img src="/images/logo-black.png" alt="{{ site.name }}" width="800" height="578">
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+{%- for item in navItems %}
+        <a href="{{ item.url }}"{% if active == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+{%- endfor %}
+      </nav>
+
+      <div class="header-actions">
+        <a href="/book" class="btn btn-dark">{{ site.menu.book_button }}{{ icons.arrow | safe }}</a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+      <div class="container">
+{%- for item in navItems %}
+        <a href="{{ item.url }}"{% if active == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+{%- endfor %}
+        <a href="/book" class="btn btn-dark">{{ site.menu.book_button }}{{ icons.arrow | safe }}</a>
+      </div>
+    </nav>
+  </header>

@@ -1,0 +1,21 @@
+{
+  "badge": "Workshop",
+  "details_heading": "Class Details",
+  "date_label": "Date",
+  "time_label": "Time",
+  "price_label": "Price",
+  "price_suffix": "per person",
+  "location_label": "Location",
+  "location": "Bowders Farm, Balcombe, West Sussex RH17 6QH",
+  "book_button": "Book This Class",
+  "help_text": "Questions? Call",
+  "help_or": "or email",
+  "about_heading": "About This Class",
+  "make_heading": "What You’ll Make",
+  "who_heading": "Who It’s For",
+  "all_link": "All Workshops",
+  "others_badge": "Also coming up",
+  "others_heading": "You Might Also Enjoy",
+  "cta_badge": "Limited spaces",
+  "cta_heading": "Save Your Place In The Kitchen"
+}

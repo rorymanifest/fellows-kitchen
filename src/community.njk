@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+pageKey: community
+permalink: community.html
+---
+{%- import "partials/sections.njk" as s with context -%}
+{%- set p = pages.community %}
+{{ s.pageHero(p.hero) }}
+
+    <section class="section">
+      <div class="container">
+{{ s.splitRows(p.rows) }}
+      </div>
+    </section>
+
+{{ s.cta(p.cta, "/contact") }}

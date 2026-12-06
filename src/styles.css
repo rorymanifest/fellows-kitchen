@@ -1085,3 +1085,7 @@ img.img-holder {
   .course-facts > div { grid-template-columns: 80px 1fr; }
   .course-gallery { grid-template-columns: 1fr; }
 }
+
+/* Links inside editable intro text */
+.faq-intro .lead a { color: var(--black); text-decoration: underline; }
+.course-offer a { color: inherit; text-decoration: underline; }

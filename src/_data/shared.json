@@ -1,0 +1,39 @@
+{
+  "why_choose_us": {
+    "badge": "Why choose us",
+    "heading": "Why Choose Fellows Bakery",
+    "button": "Learn More",
+    "features": [
+      { "title": "Small Class Sizes", "text": "Classes are capped so every student gets plenty of hands-on time and one-on-one help." },
+      { "title": "Taught By Professional Bakers", "text": "Learn real techniques from experienced bakers who teach the way they bake every day." },
+      { "title": "Everything Provided", "text": "Quality ingredients, aprons and equipment are all included, so you can just turn up and bake." }
+    ],
+    "image": "/images/pizza-pair.jpg",
+    "image_alt": "Two students proudly showing the pizzas they made",
+    "stat_number": "2K+",
+    "stat_title": "Students Taught",
+    "stat_text": "Thousands of home bakers have learned new skills in our kitchen."
+  },
+  "booking_steps": {
+    "badge": "How it works",
+    "heading": "Booking A Class Is Simple",
+    "text": "A simple, friendly booking process so you can focus on the fun part.",
+    "button": "Book a Class",
+    "steps": [
+      { "title": "Choose A Class", "text": "Browse our workshops and pick the bake you'd love to learn." },
+      { "title": "Pick A Date", "text": "Choose a session that suits you and book online in minutes." },
+      { "title": "Bake With Us", "text": "Join a small, friendly class led by one of our experienced bakers." },
+      { "title": "Take It Home", "text": "Head home with everything you've made, plus the recipes." }
+    ]
+  },
+  "faq_intro": {
+    "badge": "FAQ",
+    "heading": "Everything You Need To Know",
+    "text": "Can’t find what you’re looking for? [Get in touch](/contact) and we’ll be happy to help."
+  },
+  "cta": {
+    "badge": "Start baking today",
+    "heading": "Join Us In The Kitchen And Bake Something Great",
+    "button": "Book a Class Today"
+  }
+}

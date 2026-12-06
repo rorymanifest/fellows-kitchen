@@ -1,0 +1,35 @@
+{
+  "name": "Fellows Bakery",
+  "phone": "01444 891673",
+  "email": "info@fellowsbakeryschool.co.uk",
+  "address": "Bowders Farm, Haywards Heath Road, Balcombe, West Sussex RH17 6QH",
+  "instagram": "https://www.instagram.com/fellows.kitchen/",
+  "facebook": "https://www.facebook.com/fellowsbakeryardingly",
+  "booking_url": "https://app.squareup.com/appointments/book/classes/jwl0gqbmcnpw3l/L5MSSYMP9JRZA/classes",
+  "offer": {
+    "show": true,
+    "text": "Quote code **JF27** for 10% off courses in January and February 2027."
+  },
+  "menu": {
+    "home": "Home",
+    "about": "About Us",
+    "workshops": "Workshops",
+    "vouchers": "Gift Vouchers",
+    "contact": "Contact",
+    "book_button": "Book a Class"
+  },
+  "footer": {
+    "tagline": "Hands-on bread and pastry classes for home bakers of every level.",
+    "company_heading": "Company",
+    "support_heading": "Support",
+    "social_heading": "Social Links",
+    "book": "Book a Class",
+    "community": "Community",
+    "news": "News",
+    "faqs": "FAQs",
+    "contact": "Contact",
+    "copyright": "Fellows Bakery. All Rights Reserved",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  }
+}

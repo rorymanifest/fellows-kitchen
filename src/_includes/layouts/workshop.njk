@@ -1,0 +1,79 @@
+---
+layout: layouts/base.njk
+---
+{%- import "partials/sections.njk" as s with context -%}
+{%- set wp = pages["workshop-page"] %}
+{%- set others = [] %}
+{%- for w in collections.workshops %}{% if w.page.fileSlug != page.fileSlug %}{% set others = (others.push(w), others) %}{% endif %}{% endfor %}
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge">{{ icons.spark | safe }}{{ wp.badge }}</span>
+        <h1 class="type-title">{{ title }}</h1>
+        <p class="lead">{{ tagline }}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container course-top">
+        <div class="course-media reveal">
+          <img class="img-holder" src="{{ image }}" alt="{{ image_alt }}" decoding="async">
+        </div>
+        <aside class="course-panel reveal" aria-label="{{ wp.details_heading }}">
+          <h2 class="type-h5">{{ wp.details_heading }}</h2>
+          <dl class="course-facts">
+            <div><dt>{{ wp.date_label }}</dt><dd>{{ class_date }}</dd></div>
+            <div><dt>{{ wp.time_label }}</dt><dd>{{ class_time }}</dd></div>
+            <div><dt>{{ wp.price_label }}</dt><dd>{{ price }} {{ wp.price_suffix }}</dd></div>
+            <div><dt>{{ wp.location_label }}</dt><dd>{{ wp.location }}</dd></div>
+          </dl>
+          {%- if site.offer.show and site.offer.text %}
+          <p class="course-offer">{{ icons.tag | safe }}<span>{{ site.offer.text | mdInline | safe }}</span></p>
+          {%- endif %}
+          <a href="/book" class="btn btn-dark">{{ wp.book_button }}{{ icons.arrow | safe }}</a>
+          <p class="course-help">{{ wp.help_text }} <a href="tel:{{ site.phone | telLink }}">{{ site.phone }}</a> {{ wp.help_or }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section course-section">
+      <div class="container course-body">
+        <div class="course-text reveal">
+          <h2 class="type-h3">{{ wp.about_heading }}</h2>
+{{ about | md | safe }}
+          <h2 class="type-h3">{{ wp.make_heading }}</h2>
+          {%- if makes_intro %}
+          <p>{{ makes_intro }}</p>
+          {%- endif %}
+          <ul class="check-list">
+            {%- for m in makes %}
+            <li>{{ icons.tick | safe }}{{ m }}</li>
+            {%- endfor %}
+          </ul>
+
+          <h2 class="type-h3">{{ wp.who_heading }}</h2>
+{{ who | md | safe }}
+          <div class="btn-row"><a href="/book" class="btn btn-dark">{{ wp.book_button }}{{ icons.arrow | safe }}</a><a href="/workshops" class="btn-text">{{ wp.all_link }}{{ icons.arrowRight | safe }}</a></div>
+        </div>
+        {%- if gallery and gallery.length %}
+        <div class="course-gallery reveal">
+          {%- for g in gallery %}
+          <img class="img-holder" src="{{ g.image }}" alt="{{ g.alt }}" loading="lazy" decoding="async">
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+    </section>
+{%- if others.length %}
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="badge">{{ icons.spark | safe }}{{ wp.others_badge }}</span>
+          <h2 class="type-title">{{ wp.others_heading }}</h2>
+        </div>
+{{ s.courseRows(others) }}
+      </div>
+    </section>
+{%- endif %}
+
+{{ s.cta({ badge: wp.cta_badge, heading: wp.cta_heading, button: wp.book_button }, "/book") }}

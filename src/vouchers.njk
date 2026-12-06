@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+pageKey: vouchers
+active: vouchers
+permalink: vouchers.html
+---
+{%- import "partials/sections.njk" as s with context -%}
+{%- set p = pages.vouchers %}
+{{ s.pageHero(p.hero) }}
+
+    <section class="section">
+      <div class="container">
+{{ s.splitRows(p.rows) }}
+      </div>
+    </section>
+
+{{ s.steps(p.steps, icons.voucherSteps, "/contact") }}
+
+{{ s.faqSection(faqs | selectattr("on_vouchers")) }}
+
+{{ s.cta(shared.cta, "/book") }}

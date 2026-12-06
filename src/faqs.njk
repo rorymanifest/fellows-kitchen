@@ -1,0 +1,11 @@
+---
+layout: layouts/base.njk
+pageKey: faqs
+permalink: faqs.html
+---
+{%- import "partials/sections.njk" as s with context -%}
+{{ s.pageHero(pages.faqs.hero) }}
+
+{{ s.faqSection(faqs) }}
+
+{{ s.cta(shared.cta, "/book") }}

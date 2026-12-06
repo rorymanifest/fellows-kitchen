@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+pageKey: about
+active: about
+permalink: our-story.html
+---
+{%- import "partials/sections.njk" as s with context -%}
+{%- set p = pages.about %}
+{{ s.pageHero(p.hero) }}
+
+    <section class="section">
+      <div class="container">
+{{ s.splitRows(p.rows) }}
+      </div>
+    </section>
+
+{{ s.whyChooseUs() }}
+
+{{ s.cta(shared.cta, "/book") }}

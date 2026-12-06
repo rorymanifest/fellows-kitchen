@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "title": "About Us | Fellows Bakery",
+    "description": "The story behind Fellows Bakery."
+  },
+  "hero": {
+    "badge": "About us",
+    "heading": "A Bread School Built On Real Bread And Good Company",
+    "text": "Add the story of how Fellows Bakery began here: who started it, why, and what makes it special."
+  },
+  "rows": [
+    {
+      "heading": "Where It Started",
+      "text": "Add your origin story here. Where did the idea come from, who baked the first loaf, and how has the bakery grown since then?",
+      "image": "/images/focaccia-tray.jpg",
+      "image_alt": "A smiling student holding a tray of freshly baked bread",
+      "bullets": [
+        "Founded by a small team of passionate bakers",
+        "Started with a single oven and a sourdough starter",
+        "Now baking for our community every single day"
+      ],
+      "stats": [],
+      "button": { "label": "", "link": "" },
+      "link": { "label": "", "link": "" }
+    },
+    {
+      "heading": "What We Believe",
+      "text": "Add your values here: good ingredients, learning by doing, and sharing food with the people you love.",
+      "image": "/images/topping-rolls.jpg",
+      "image_alt": "A student topping a tray of rolls",
+      "bullets": [
+        "Real ingredients, with nothing artificial",
+        "Slow fermentation for flavour and digestibility",
+        "Baking knowledge is meant to be shared"
+      ],
+      "stats": [
+        { "number": "2015", "label": "Year Founded" },
+        { "number": "15+", "label": "Bakers In Our Team" }
+      ],
+      "button": { "label": "See Our Workshops", "link": "/workshops" },
+      "link": { "label": "Contact Us", "link": "/contact" }
+    },
+    {
+      "heading": "Our Home At Bowders Farm",
+      "text": "Our bread school is based at Bowders Farm, a working farm on Haywards Heath Road in Balcombe, West Sussex. The farm’s historic farmhouse is a Grade II listed building, making it a truly special setting to learn the craft of baking.",
+      "image": "/images/class-group.jpg",
+      "image_alt": "A class group in the beamed kitchen at Bowders Farm",
+      "bullets": [
+        "A working farm in the West Sussex countryside",
+        "Historic Grade II listed farmhouse",
+        "Easy to reach from Haywards Heath and Ardingly"
+      ],
+      "stats": [],
+      "button": { "label": "Get Directions", "link": "https://www.google.com/maps/search/?api=1&query=Bowders+Farm+Haywards+Heath+Road+Balcombe+RH17+6QH" },
+      "link": { "label": "Contact Us", "link": "/contact" }
+    }
+  ]
+}

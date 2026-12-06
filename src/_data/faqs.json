@@ -1,0 +1,44 @@
+[
+  {
+    "question": "Do I need any baking experience?",
+    "answer": "Not at all. Our workshops are designed for every level, including complete beginners. Our bakers will guide you through every step.",
+    "on_home": true,
+    "on_contact": true,
+    "on_vouchers": true
+  },
+  {
+    "question": "What should I bring to a workshop?",
+    "answer": "Just yourself! We provide aprons, ingredients, equipment and containers to take your bakes home.",
+    "on_home": true,
+    "on_contact": true,
+    "on_vouchers": false
+  },
+  {
+    "question": "Can you cater for dietary requirements?",
+    "answer": "Let us know when you book and we'll do our best to help. Some classes can be adapted for vegetarian or dairy-free diets.",
+    "on_home": true,
+    "on_contact": true,
+    "on_vouchers": false
+  },
+  {
+    "question": "How long are gift vouchers valid for?",
+    "answer": "Our gift vouchers are valid for 12 months from the date of purchase and can be used for any workshop.",
+    "on_home": true,
+    "on_contact": true,
+    "on_vouchers": true
+  },
+  {
+    "question": "Do you take custom cake orders?",
+    "answer": "Yes. Get in touch at least a week before your event and we'll talk you through flavours, sizes and designs.",
+    "on_home": false,
+    "on_contact": false,
+    "on_vouchers": false
+  },
+  {
+    "question": "Can I cancel or change my booking?",
+    "answer": "You can move your booking to another date up to 72 hours before your class. See our terms for full details.",
+    "on_home": false,
+    "on_contact": false,
+    "on_vouchers": true
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "seo": {
+    "title": "Fellows Bakery | Artisan Bakery & Baking School",
+    "description": "Fellows Bakery – artisan bread, pastries and hands-on baking workshops, baked fresh every day."
+  },
+  "hero": {
+    "heading": "Learn To Bake Real Bread And Pastries,",
+    "heading_light": "Baking Fresh Every Day",
+    "image": "/images/hero.jpg",
+    "button": "Book a Class",
+    "second_button": "View Workshops",
+    "story_heading": "The Story Of Our Bread School",
+    "story_text": "Fellows Bakery began with a single oven and a love of real bread. Today we share that craft with home bakers in small, hands-on classes."
+  },
+  "what_you_bake": {
+    "badge": "What you'll bake",
+    "heading": "Pick A Class And Discover What You’ll Learn",
+    "text": "From your very first loaf to show-stopping pastries, here’s what you can learn in our kitchen.",
+    "cards": [
+      { "title": "Artisan Breads", "text": "Learn to mix, shape and bake sourdough, seeded loaves and crusty baguettes from scratch." },
+      { "title": "Pastries & Croissants", "text": "Master lamination and fold butter into dough for flaky croissants and pain au chocolat." },
+      { "title": "Cakes & Decorating", "text": "Bake light sponges, then learn the piping and finishing skills to make them shine." },
+      { "title": "Doughnuts & Sweet Treats", "text": "Make brioche doughnuts, cinnamon scrolls and sweet bakes, then fill and glaze them yourself." },
+      { "title": "Italian Breads & Pizza", "text": "Stretch focaccia, ciabatta and pizza dough, with plenty of olive oil along the way." },
+      { "title": "Kids Baking Classes", "text": "Fun, hands-on classes where young bakers learn the basics and take home their creations." }
+    ]
+  },
+  "upcoming": {
+    "badge": "Upcoming workshops",
+    "heading": "Discover Our Upcoming Workshops",
+    "link": "View All Workshops"
+  },
+  "school": {
+    "badge": "Our baking school",
+    "heading": "Learn To Bake With Confidence",
+    "rows": [
+      {
+        "heading": "Beginner Workshops",
+        "text": "New to baking? Our beginner classes cover the fundamentals step by step, so you leave with the skills and confidence to keep baking at home.",
+        "image": "/images/shaping-help.jpg",
+        "image_alt": "A tutor helping a student shape dough",
+        "bullets": [
+          "No experience needed, just bring your enthusiasm",
+          "Learn the basics of dough, proving and baking",
+          "Take home everything you bake, plus the recipes"
+        ],
+        "stats": [
+          { "number": "8+", "label": "Beginner Classes" },
+          { "number": "3 hrs", "label": "Average Class Length" }
+        ],
+        "button": { "label": "Book a Class", "link": "/book" },
+        "link": { "label": "View Workshops", "link": "/workshops" }
+      },
+      {
+        "heading": "Masterclasses",
+        "text": "Ready to go further? Our masterclasses dive deep into specialist techniques like laminated pastry, advanced sourdough and cake decorating.",
+        "image": "/images/breadsticks-oven.jpg",
+        "image_alt": "Students loading trays of breadsticks into the oven",
+        "bullets": [
+          "Advanced techniques taught by professional bakers",
+          "Small groups for focused, one-on-one guidance",
+          "Perfect for keen home bakers wanting a challenge"
+        ],
+        "stats": [
+          { "number": "6+", "label": "Masterclasses" },
+          { "number": "8", "label": "Max Students Per Class" }
+        ],
+        "button": { "label": "Book a Class", "link": "/book" },
+        "link": { "label": "View Workshops", "link": "/workshops" }
+      }
+    ]
+  },
+  "news": {
+    "badge": "News & recipes",
+    "heading": "Latest Updates And Recipes From Our Kitchen",
+    "button": "View All News"
+  },
+  "workshop_list": {
+    "badge": "Our workshops",
+    "heading": "Classes Designed To Make You A Better Baker",
+    "text": "Small, hands-on classes led by our bakers. Everything you make, you take home."
+  }
+}

@@ -1,0 +1,436 @@
+# Pages CMS configuration: defines the editing screens at https://app.pagescms.org
+# Each entry below points at a content file in src/ and lists its editable fields.
+
+settings:
+  content:
+    merge: true
+
+media:
+  - name: images
+    label: Photos
+    input: src/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+components:
+  seo:
+    type: object
+    label: Search engines (Google)
+    fields:
+      - { name: title, label: Browser tab title, type: string }
+      - { name: description, label: Google description, type: text }
+
+  hero:
+    type: object
+    label: Page header
+    fields:
+      - { name: badge, label: Small label above heading, type: string }
+      - { name: heading, label: Heading, type: string }
+      - { name: text, label: Text under heading, type: text }
+
+  row:
+    type: object
+    label: Picture and text blocks
+    list:
+      collapsible: { collapsed: true, summary: "{fields.heading}" }
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: image, label: Photo, type: image }
+      - { name: image_alt, label: Photo description (for screen readers), type: string }
+      - { name: bullets, label: Tick list, type: string, list: true }
+      - name: stats
+        label: Numbers
+        type: object
+        list: { max: 2 }
+        fields:
+          - { name: number, label: Number, type: string }
+          - { name: label, label: Label, type: string }
+      - name: button
+        label: Main button (leave blank to hide)
+        type: object
+        fields:
+          - { name: label, label: Button text, type: string }
+          - { name: link, label: Button link, type: string, description: "e.g. /book, /contact, /workshops" }
+      - name: link
+        label: Second link (leave blank to hide)
+        type: object
+        fields:
+          - { name: label, label: Link text, type: string }
+          - { name: link, label: Link address, type: string }
+
+  steps:
+    type: object
+    fields:
+      - { name: badge, label: Small label, type: string }
+      - { name: heading, label: Heading, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: button, label: Button text, type: string }
+      - name: steps
+        label: Steps
+        type: object
+        list: { max: 4, collapsible: { collapsed: true, summary: "{fields.title}" } }
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+
+content:
+  # ---------------------------------------------------------------- Workshops
+  - name: workshops
+    label: Workshops
+    type: collection
+    path: src/workshops
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      primary: title
+      fields: [title, class_date, price, show]
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Workshop name, type: string, required: true }
+      - { name: short_title, label: Short name (browser tab), type: string }
+      - { name: show, label: Show on website, type: boolean, default: true, description: "Untick to hide this workshop everywhere without deleting it." }
+      - { name: order, label: Position in lists, type: number, default: 10, description: "Lower numbers appear first." }
+      - { name: tagline, label: Short description, type: text }
+      - { name: class_date, label: Date, type: string, description: "e.g. Saturday 23 January 2027" }
+      - { name: class_time, label: Time, type: string, description: "e.g. 10am – 4pm" }
+      - { name: price, label: Price, type: string, description: "e.g. £150" }
+      - { name: image, label: Main photo, type: image }
+      - { name: image_alt, label: Main photo description, type: string }
+      - name: gallery
+        label: Extra photos
+        type: object
+        list: { max: 3 }
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Photo description, type: string }
+      - { name: about, label: About this class, type: rich-text, options: { media: false } }
+      - { name: makes_intro, label: "\"What you'll make\" intro", type: string }
+      - { name: makes, label: "What you'll make (list)", type: string, list: true }
+      - { name: who, label: Who it's for, type: rich-text, options: { media: false } }
+
+  # ---------------------------------------------------------------- Pages
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: src/_data/pages/home.json
+        fields:
+          - { name: seo, component: seo }
+          - name: hero
+            label: Top banner
+            type: object
+            fields:
+              - { name: heading, label: Heading (dark part), type: string }
+              - { name: heading_light, label: Heading (light part), type: string }
+              - { name: image, label: Background photo, type: image }
+              - { name: button, label: First button, type: string }
+              - { name: second_button, label: Second button, type: string }
+              - { name: story_heading, label: Corner box heading, type: string }
+              - { name: story_text, label: Corner box text, type: text }
+          - name: what_you_bake
+            label: "\"What you'll bake\" section"
+            type: object
+            fields:
+              - { name: badge, label: Small label, type: string }
+              - { name: heading, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - name: cards
+                label: Cards
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{fields.title}" } }
+                fields:
+                  - { name: title, label: Title, type: string }
+                  - { name: text, label: Text, type: text }
+          - name: upcoming
+            label: "\"Upcoming workshops\" section"
+            type: object
+            fields:
+              - { name: badge, label: Small label, type: string }
+              - { name: heading, label: Heading, type: string }
+              - { name: link, label: Link text, type: string }
+          - name: school
+            label: "\"Our baking school\" section"
+            type: object
+            fields:
+              - { name: badge, label: Small label, type: string }
+              - { name: heading, label: Heading, type: string }
+              - { name: rows, component: row }
+          - name: news
+            label: "\"News\" section"
+            type: object
+            fields:
+              - { name: badge, label: Small label, type: string }
+              - { name: heading, label: Heading, type: string }
+              - { name: button, label: Button text, type: string }
+          - name: workshop_list
+            label: "\"Our workshops\" list (bottom)"
+            type: object
+            fields:
+              - { name: badge, label: Small label, type: string }
+              - { name: heading, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+
+      - name: about
+        label: About Us
+        type: file
+        path: src/_data/pages/about.json
+        fields:
+          - { name: seo, component: seo }
+          - { name: hero, component: hero }
+          - { name: rows, component: row }
+
+      - name: workshops_page
+        label: Workshops (list page)
+        type: file
+        path: src/_data/pages/workshops.json
+        fields:
+          - { name: seo, component: seo }
+          - { name: hero, component: hero }
+          - { name: card_link, label: "\"View workshop\" link text", type: string }
+
+      - name: workshop_page
+        label: Workshop page labels
+        type: file
+        path: src/_data/pages/workshop-page.json
+        fields:
+          - { name: badge, label: Small label above title, type: string }
+          - { name: details_heading, label: Details box heading, type: string }
+          - { name: date_label, label: "\"Date\" label", type: string }
+          - { name: time_label, label: "\"Time\" label", type: string }
+          - { name: price_label, label: "\"Price\" label", type: string }
+          - { name: price_suffix, label: Text after price, type: string }
+          - { name: location_label, label: "\"Location\" label", type: string }
+          - { name: location, label: Location, type: string }
+          - { name: book_button, label: Book button text, type: string }
+          - { name: help_text, label: Help text (before phone), type: string }
+          - { name: help_or, label: Help text (between phone and email), type: string }
+          - { name: about_heading, label: "\"About\" heading", type: string }
+          - { name: make_heading, label: "\"What you'll make\" heading", type: string }
+          - { name: who_heading, label: "\"Who it's for\" heading", type: string }
+          - { name: all_link, label: "\"All workshops\" link text", type: string }
+          - { name: others_badge, label: Other workshops small label, type: string }
+          - { name: others_heading, label: Other workshops heading, type: string }
+          - { name: cta_badge, label: Bottom banner small label, type: string }
+          - { name: cta_heading, label: Bottom banner heading, type: string }
+
+      - name: vouchers
+        label: Gift Vouchers
+        type: file
+        path: src/_data/pages/vouchers.json
+        fields:
+          - { name: seo, component: seo }
+          - { name: hero, component: hero }
+          - { name: rows, component: row }
+          - { name: steps, component: steps, label: "\"How it works\" steps" }
+
+      - name: contact
+        label: Contact
+        type: file
+        path: src/_data/pages/contact.json
+        fields:
+          - { name: seo, component: seo }
+          - { name: hero, component: hero }
+          - { name: email_label, label: Email card title, type: string }
+          - { name: phone_label, label: Phone card title, type: string }
+          - { name: address_label, label: Address card title, type: string }
+
+      - name: book
+        label: Book a Class
+        type: file
+        path: src/_data/pages/book.json
+        fields:
+          - { name: seo, component: seo }
+          - { name: hero, component: hero }
+          - { name: help_text, label: Help text under booking box, type: string }
+          - { name: help_link, label: Help link text, type: string }
+
+      - name: community
+        label: Community
+        type: file
+        path: src/_data/pages/community.json
+        fields:
+          - { name: seo, component: seo }
+          - { name: hero, component: hero }
+          - { name: rows, component: row }
+          - name: cta
+            label: Bottom banner
+            type: object
+            fields:
+              - { name: badge, label: Small label, type: string }
+              - { name: heading, label: Heading, type: string }
+              - { name: button, label: Button text, type: string }
+
+      - name: news_page
+        label: News
+        type: file
+        path: src/_data/pages/news.json
+        fields:
+          - { name: seo, component: seo }
+          - { name: hero, component: hero }
+
+      - name: faqs_page
+        label: FAQs
+        type: file
+        path: src/_data/pages/faqs.json
+        fields:
+          - { name: seo, component: seo }
+          - { name: hero, component: hero }
+
+      - name: privacy
+        label: Privacy Policy
+        type: file
+        path: src/legal/privacy.md
+        format: yaml-frontmatter
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: updated, label: Last updated, type: string }
+          - { name: seo_description, label: Google description, type: text }
+          - { name: body, label: Policy text, type: rich-text, options: { media: false } }
+
+      - name: terms
+        label: Terms & Conditions
+        type: file
+        path: src/legal/terms.md
+        format: yaml-frontmatter
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: updated, label: Last updated, type: string }
+          - { name: seo_description, label: Google description, type: text }
+          - { name: body, label: Terms text, type: rich-text, options: { media: false } }
+
+      - name: coming_soon
+        label: Coming Soon page
+        type: file
+        path: src/_data/pages/coming-soon.json
+        fields:
+          - { name: seo, component: seo }
+          - { name: badge, label: Small label, type: string }
+          - { name: heading, label: Heading (white part), type: string }
+          - { name: heading_light, label: Heading (faded part), type: string }
+          - { name: text, label: Text, type: text }
+          - { name: password_label, label: Password box label, type: string }
+          - { name: password_placeholder, label: Password box placeholder, type: string }
+          - { name: button, label: Button text, type: string }
+          - { name: error, label: Wrong password message, type: string }
+
+  # ---------------------------------------------------------------- Shared
+  - name: shared_group
+    label: Shared across pages
+    type: group
+    items:
+      - name: site
+        label: Contact details, menu & footer
+        type: file
+        path: src/_data/site.json
+        fields:
+          - { name: name, label: Business name, type: string }
+          - { name: phone, label: Phone number, type: string }
+          - { name: email, label: Email address, type: string }
+          - { name: address, label: Address, type: string }
+          - { name: instagram, label: Instagram link, type: string }
+          - { name: facebook, label: Facebook link, type: string }
+          - { name: booking_url, label: Square booking page link, type: string }
+          - name: offer
+            label: Discount banner (workshop pages)
+            type: object
+            fields:
+              - { name: show, label: Show banner, type: boolean }
+              - { name: text, label: Banner text, type: string, description: "Put **two stars** around words to make them bold." }
+          - name: menu
+            label: Top menu
+            type: object
+            fields:
+              - { name: home, label: Home, type: string }
+              - { name: about, label: About, type: string }
+              - { name: workshops, label: Workshops, type: string }
+              - { name: vouchers, label: Gift Vouchers, type: string }
+              - { name: contact, label: Contact, type: string }
+              - { name: book_button, label: Book button, type: string }
+          - name: footer
+            label: Footer
+            type: object
+            fields:
+              - { name: tagline, label: Tagline under logo, type: text }
+              - { name: company_heading, label: First column heading, type: string }
+              - { name: support_heading, label: Second column heading, type: string }
+              - { name: social_heading, label: Third column heading, type: string }
+              - { name: book, label: "\"Book a Class\" link", type: string }
+              - { name: community, label: "\"Community\" link", type: string }
+              - { name: news, label: "\"News\" link", type: string }
+              - { name: faqs, label: "\"FAQs\" link", type: string }
+              - { name: contact, label: "\"Contact\" link", type: string }
+              - { name: copyright, label: Copyright text, type: string }
+              - { name: privacy, label: "\"Privacy Policy\" link", type: string }
+              - { name: terms, label: "\"Terms\" link", type: string }
+
+      - name: faqs
+        label: FAQs (questions & answers)
+        type: file
+        path: src/_data/faqs.json
+        list: true
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: answer, label: Answer, type: text }
+          - { name: on_home, label: "Also show on Home & Workshops pages", type: boolean, default: false }
+          - { name: on_contact, label: Also show on Contact page, type: boolean, default: false }
+          - { name: on_vouchers, label: Also show on Gift Vouchers page, type: boolean, default: false }
+
+      - name: news
+        label: News articles
+        type: file
+        path: src/_data/news.json
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: image, label: Photo, type: image }
+          - { name: image_alt, label: Photo description, type: string }
+          - { name: author, label: Author, type: string }
+          - { name: date, label: Date, type: string }
+
+      - name: shared
+        label: Shared sections
+        type: file
+        path: src/_data/shared.json
+        fields:
+          - name: why_choose_us
+            label: "\"Why choose us\" (Home & About)"
+            type: object
+            fields:
+              - { name: badge, label: Small label, type: string }
+              - { name: heading, label: Heading, type: string }
+              - { name: button, label: Button text, type: string }
+              - name: features
+                label: Reasons
+                type: object
+                list: { max: 3 }
+                fields:
+                  - { name: title, label: Title, type: string }
+                  - { name: text, label: Text, type: text }
+              - { name: image, label: Photo, type: image }
+              - { name: image_alt, label: Photo description, type: string }
+              - { name: stat_number, label: Big number, type: string }
+              - { name: stat_title, label: Number title, type: string }
+              - { name: stat_text, label: Number text, type: text }
+          - { name: booking_steps, component: steps, label: "\"Booking a class is simple\" (Home & Workshops)" }
+          - name: faq_intro
+            label: FAQ section intro
+            type: object
+            fields:
+              - { name: badge, label: Small label, type: string }
+              - { name: heading, label: Heading, type: string }
+              - { name: text, label: Text, type: text, description: "To add a link, write [link text](/contact)." }
+          - name: cta
+            label: "\"Join us in the kitchen\" bottom banner"
+            type: object
+            fields:
+              - { name: badge, label: Small label, type: string }
+              - { name: heading, label: Heading, type: string }
+              - { name: button, label: Button text, type: string }

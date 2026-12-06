@@ -1,0 +1,14 @@
+{
+  "seo": {
+    "title": "Coming Soon | Fellows Bakery",
+    "description": "The new Fellows Bakery bread school website is coming soon."
+  },
+  "badge": "Coming soon",
+  "heading": "Our New Website Is",
+  "heading_light": "Almost Ready",
+  "text": "We’re putting the finishing touches to the new Fellows Bakery bread school website. In the meantime, get in touch or follow us for updates.",
+  "password_label": "Have a preview password?",
+  "password_placeholder": "Enter password",
+  "button": "Enter Site",
+  "error": "That password isn’t right. Please try again."
+}

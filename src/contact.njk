@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+pageKey: contact
+active: contact
+permalink: contact.html
+---
+{%- import "partials/sections.njk" as s with context -%}
+{%- set p = pages.contact %}
+{{ s.pageHero(p.hero) }}
+
+    <section class="section">
+      <div class="container">
+        <div class="card-grid-3">
+          <article class="contact-card reveal">
+            {{ icons.mail | safe }}
+            <div><h3 class="type-h6">{{ p.email_label }}</h3><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+          </article>
+          <article class="contact-card reveal">
+            {{ icons.phone | safe }}
+            <div><h3 class="type-h6">{{ p.phone_label }}</h3><a href="tel:{{ site.phone | telLink }}">{{ site.phone }}</a></div>
+          </article>
+          <article class="contact-card reveal">
+            {{ icons.pin | safe }}
+            <div><h3 class="type-h6">{{ p.address_label }}</h3><a href="{{ site.address | mapsLink }}" target="_blank" rel="noopener">{{ site.address }}</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+{{ s.faqSection(faqs | selectattr("on_contact")) }}

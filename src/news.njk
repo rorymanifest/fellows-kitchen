@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+pageKey: news
+permalink: news.html
+bodyClass: news-page
+---
+{%- import "partials/sections.njk" as s with context -%}
+{{ s.pageHero(pages.news.hero) }}
+
+    <section class="section">
+      <div class="container">
+        <div class="news-grid reveal">
+        {%- for n in news %}
+          {%- include "partials/news-card.njk" %}
+        {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+{{ s.cta(shared.cta, "/book") }}

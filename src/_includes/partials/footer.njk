@@ -1,0 +1,52 @@
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" aria-label="{{ site.name }} home">
+            <img src="/images/logo-black.png" alt="{{ site.name }}" width="800" height="578" loading="lazy">
+          </a>
+          <p>{{ site.footer.tagline }}</p>
+          <address class="footer-contact">
+            <a href="{{ site.address | mapsLink }}" target="_blank" rel="noopener">{{ site.address }}</a>
+            <a href="tel:{{ site.phone | telLink }}">{{ site.phone }}</a>
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </address>
+        </div>
+
+        <div class="footer-col">
+          <h4>{{ site.footer.company_heading }}</h4>
+          <a href="/">{{ site.menu.home }}</a>
+          <a href="/our-story">{{ site.menu.about }}</a>
+          <a href="/workshops">{{ site.menu.workshops }}</a>
+          <a href="/vouchers">{{ site.menu.vouchers }}</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>{{ site.footer.support_heading }}</h4>
+          <a href="/book">{{ site.footer.book }}</a>
+          <a href="/community">{{ site.footer.community }}</a>
+          <a href="/news">{{ site.footer.news }}</a>
+          <a href="/faqs">{{ site.footer.faqs }}</a>
+          <a href="/contact">{{ site.footer.contact }}</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>{{ site.footer.social_heading }}</h4>
+          {%- if site.facebook %}
+          <a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a>
+          {%- endif %}
+          {%- if site.instagram %}
+          <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
+          {%- endif %}
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy;<span id="year">2026</span> {{ site.footer.copyright }}</p>
+        <nav aria-label="Legal">
+          <a href="/privacy">{{ site.footer.privacy }}</a>
+          <a href="/terms">{{ site.footer.terms }}</a>
+        </nav>
+      </div>
+    </div>
+  </footer>

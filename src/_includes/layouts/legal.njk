@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+{%- import "partials/sections.njk" as s with context -%}
+{{ s.pageHero({ badge: "Legal", heading: title, text: "Last updated: " + updated }) }}
+
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+{{ content | safe }}
+        </div>
+      </div>
+    </section>

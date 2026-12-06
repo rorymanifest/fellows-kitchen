@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+pageKey: book
+permalink: book.html
+---
+{%- import "partials/sections.njk" as s with context -%}
+{%- set p = pages.book %}
+{{ s.pageHero(p.hero) }}
+
+    <section class="section">
+      <div class="container">
+        <div class="booking-box">
+          <iframe class="booking-frame" src="{{ site.booking_url }}" title="Book a class with {{ site.name }}" loading="lazy"></iframe>
+          <p class="booking-fallback">{{ p.help_text }} <a href="{{ site.booking_url }}" target="_blank" rel="noopener">{{ p.help_link }}</a>.</p>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,103 @@
+---
+layout: layouts/base.njk
+pageKey: home
+active: home
+permalink: index.html
+eleventyComputed:
+  preload: "{{ pages.home.hero.image }}"
+---
+{%- import "partials/sections.njk" as s with context -%}
+{%- set p = pages.home %}
+    <section class="hero" style="background-image:url('{{ p.hero.image }}')">
+      <div class="container hero-content">
+        <h1 class="type-h1">{{ p.hero.heading }} <span>{{ p.hero.heading_light }}</span></h1>
+        <div class="btn-row">
+          <a href="/book" class="btn btn-light">{{ p.hero.button }}{{ icons.arrow | safe }}</a>
+          <a href="/workshops" class="btn btn-glass">{{ p.hero.second_button }}</a>
+        </div>
+      </div>
+      <div class="hero-story">
+        <h2>{{ p.hero.story_heading }}</h2>
+        <p>{{ p.hero.story_text }}</p>
+      </div>
+    </section>
+
+    <section class="panel section">
+      <div class="container">
+      <div class="section-head center reveal">
+        <span class="badge">{{ icons.spark | safe }}{{ p.what_you_bake.badge }}</span>
+        <h2 class="type-title">{{ p.what_you_bake.heading }}</h2>
+        <p class="lead">{{ p.what_you_bake.text }}</p>
+      </div>
+        <div class="category-grid">
+        {%- for c in p.what_you_bake.cards %}
+        <article class="category-card reveal">
+          <div class="card-top">{{ icons.categories[loop.index0 % icons.categories.length] | safe }}<span class="card-num">{{ loop.index | pad }}//</span></div>
+          <div>
+            <h3 class="type-h6">{{ c.title }}</h3>
+            <p>{{ c.text }}</p>
+          </div>
+        </article>
+        {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head split-head reveal">
+          <div>
+            <span class="badge">{{ icons.spark | safe }}{{ p.upcoming.badge }}</span>
+            <h2 class="type-title" style="margin-top:20px">{{ p.upcoming.heading }}</h2>
+          </div>
+          <a href="/workshops" class="btn-text">{{ p.upcoming.link }}{{ icons.arrowRight | safe }}</a>
+        </div>
+{{ s.courseCards(collections.workshops) }}
+      </div>
+    </section>
+
+{{ s.whyChooseUs() }}
+
+{{ s.steps(shared.booking_steps, icons.steps, "/book") }}
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+      <div class="section-head center reveal">
+        <span class="badge">{{ icons.spark | safe }}{{ p.school.badge }}</span>
+        <h2 class="type-title">{{ p.school.heading }}</h2>
+      </div>
+{{ s.splitRows(p.school.rows) }}
+      </div>
+    </section>
+
+{{ s.faqSection(faqs | selectattr("on_home")) }}
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head split-head reveal">
+          <div>
+            <span class="badge">{{ icons.spark | safe }}{{ p.news.badge }}</span>
+            <h2 class="type-title" style="margin-top:20px">{{ p.news.heading }}</h2>
+          </div>
+          <a href="/news" class="btn btn-soft">{{ p.news.button }}{{ icons.arrow | safe }}</a>
+        </div>
+        <div class="news-grid reveal">
+        {%- for n in news.slice(0, 3) %}
+          {%- include "partials/news-card.njk" %}
+        {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+      <div class="section-head center reveal">
+        <span class="badge">{{ icons.spark | safe }}{{ p.workshop_list.badge }}</span>
+        <h2 class="type-title">{{ p.workshop_list.heading }}</h2>
+        <p class="lead">{{ p.workshop_list.text }}</p>
+      </div>
+{{ s.courseRows(collections.workshops) }}
+      </div>
+    </section>
+
+{{ s.cta(shared.cta, "/book") }}

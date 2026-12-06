@@ -1,0 +1,176 @@
+{#- Reusable page sections. Import with:
+    {% import "partials/sections.njk" as s with context %} -#}
+
+{% macro pageHero(hero) %}
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge">{{ icons.spark | safe }}{{ hero.badge }}</span>
+        <h1 class="type-title">{{ hero.heading }}</h1>
+        {%- if hero.text %}
+        <p class="lead">{{ hero.text }}</p>
+        {%- endif %}
+      </div>
+    </section>
+{% endmacro %}
+
+{% macro splitRows(rows) %}
+{%- for row in rows %}
+        <div class="split-row{% if loop.index0 % 2 == 1 %} reverse{% endif %} reveal">
+          <div class="split-media"><img class="img-holder" src="{{ row.image }}" alt="{{ row.image_alt }}" loading="lazy" decoding="async"></div>
+          <div class="split-text">
+            <h3 class="type-h3">{{ row.heading }}</h3>
+            <p>{{ row.text }}</p>
+            {%- if row.bullets and row.bullets.length %}
+            <ul class="check-list">
+              {%- for b in row.bullets %}
+              <li>{{ icons.tick | safe }}{{ b }}</li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+            {%- if row.stats and row.stats.length %}
+            <div class="stats">
+              {%- for st in row.stats %}
+              <div><strong>{{ st.number }}</strong><span>{{ st.label }}</span></div>
+              {%- endfor %}
+            </div>
+            {%- endif %}
+            {%- if (row.button and row.button.label) or (row.link and row.link.label) %}
+            <div class="btn-row">
+              {%- if row.button and row.button.label %}<a href="{{ row.button.link }}" class="btn btn-soft">{{ row.button.label }}{{ icons.arrow | safe }}</a>{% endif -%}
+              {%- if row.link and row.link.label %}<a href="{{ row.link.link }}" class="btn-text">{{ row.link.label }}{{ icons.arrowRight | safe }}</a>{% endif -%}
+            </div>
+            {%- endif %}
+          </div>
+        </div>
+{%- endfor %}
+{% endmacro %}
+
+{% macro whyChooseUs() %}
+{%- set why = shared.why_choose_us %}
+    <section class="panel section">
+      <div class="container">
+        <div class="section-head split-head reveal">
+          <div>
+            <span class="badge">{{ icons.spark | safe }}{{ why.badge }}</span>
+            <h2 class="type-title" style="margin-top:20px">{{ why.heading }}</h2>
+          </div>
+          <a href="/our-story" class="btn btn-light">{{ why.button }}{{ icons.arrow | safe }}</a>
+        </div>
+        <div class="why-grid">
+          <div class="feature-list reveal">
+          {%- for f in why.features %}
+          <article class="feature{% if loop.last %} is-active{% endif %}">
+            <div class="card-top">{{ icons.why[loop.index0 % icons.why.length] | safe }}<span class="card-num">{{ loop.index | pad }}//</span></div>
+            <h3 class="type-h6">{{ f.title }}</h3>
+            <p>{{ f.text }}</p>
+          </article>
+          {%- endfor %}
+          </div>
+          <div class="why-media reveal">
+            <img class="img-holder" src="{{ why.image }}" alt="{{ why.image_alt }}" loading="lazy" decoding="async">
+            <div class="stat-glass">
+              <strong>{{ why.stat_number }}</strong>
+              <h3>{{ why.stat_title }}</h3>
+              <p>{{ why.stat_text }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endmacro %}
+
+{% macro steps(block, stepIcons, href) %}
+    <section class="section">
+      <div class="container process-grid">
+        <div class="process-intro reveal">
+          <span class="badge">{{ icons.spark | safe }}{{ block.badge }}</span>
+          <h2 class="type-title">{{ block.heading }}</h2>
+          <p class="lead">{{ block.text }}</p>
+          <a href="{{ href }}" class="btn btn-dark">{{ block.button }}{{ icons.arrow | safe }}</a>
+        </div>
+        <div class="step-grid reveal">
+          {%- for st in block.steps %}
+          <article class="step-card">
+            <div class="card-top">{{ stepIcons[loop.index0 % stepIcons.length] | safe }}<span class="step-num">{{ loop.index | pad(2) }}</span></div>
+            <div>
+              <h3 class="type-h6">{{ st.title }}</h3>
+              <p>{{ st.text }}</p>
+            </div>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+{% endmacro %}
+
+{% macro faqSection(items) %}
+{%- set intro = shared.faq_intro %}
+    <section class="section">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <span class="badge">{{ icons.spark | safe }}{{ intro.badge }}</span>
+          <h2 class="type-title">{{ intro.heading }}</h2>
+          <p class="lead">{{ intro.text | mdInline | safe }}</p>
+        </div>
+        <div class="faq-list reveal">
+          {%- for q in items %}
+          <details class="faq-item">
+            <summary>{{ q.question }}{{ icons.plus | safe }}</summary>
+            <p>{{ q.answer }}</p>
+          </details>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+{% endmacro %}
+
+{% macro cta(block, href) %}
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <span class="badge badge-light">{{ icons.spark | safe }}{{ block.badge }}</span>
+            <h2 class="type-title">{{ block.heading }}</h2>
+          </div>
+          <a href="{{ href }}" class="btn btn-light">{{ block.button }}{{ icons.arrow | safe }}</a>
+        </div>
+      </div>
+    </section>
+{% endmacro %}
+
+{% macro offerBanner() %}
+{%- if site.offer.show and site.offer.text %}
+      <p class="course-offer reveal">{{ icons.tag | safe }}<span>{{ site.offer.text | mdInline | safe }}</span></p>
+{%- endif %}
+{% endmacro %}
+
+{% macro courseCards(list) %}
+      <div class="course-list">
+        {%- for w in list %}
+        <a href="/workshops/{{ w.page.fileSlug }}" class="course-card reveal">
+          <img class="img-holder" src="{{ w.data.image }}" alt="{{ w.data.image_alt }}" loading="lazy" decoding="async">
+          <span class="course-when">{{ w.data.class_date }} &middot; {{ w.data.class_time }}</span>
+          <h3 class="type-h5">{{ w.data.title }}</h3>
+          <p>{{ w.data.tagline }}</p>
+          <div class="event-meta">
+            <span class="event-price">{{ w.data.price }}</span>
+            <span class="row-link">{{ pages.workshops.card_link }} {{ icons.arrow | safe }}</span>
+          </div>
+        </a>
+        {%- endfor %}
+      </div>
+{% endmacro %}
+
+{% macro courseRows(list) %}
+        <div class="row-list">
+        {%- for w in list %}
+        <a href="/workshops/{{ w.page.fileSlug }}" class="row-item reveal">
+          <div>
+            <h3 class="type-h5">{{ w.data.title }}</h3>
+            <p>{{ w.data.class_date }} &middot; {{ w.data.class_time }}</p>
+          </div>
+          <div class="row-meta"><span class="row-price">{{ w.data.price }}</span><span class="row-link">{{ pages.workshops.card_link }} {{ icons.arrow | safe }}</span></div>
+        </a>
+        {%- endfor %}
+        </div>
+{% endmacro %}

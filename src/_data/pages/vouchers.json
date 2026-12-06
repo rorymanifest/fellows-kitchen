@@ -1,0 +1,39 @@
+{
+  "seo": {
+    "title": "Gift Vouchers | Fellows Bakery",
+    "description": "Give the gift of a Fellows Bakery workshop."
+  },
+  "hero": {
+    "badge": "Gift vouchers",
+    "heading": "The Perfect Present For The Food Lover In Your Life",
+    "text": "Treat someone to a day in the kitchen. Vouchers can be used for any workshop and are valid for 12 months."
+  },
+  "rows": [
+    {
+      "heading": "A Day In The Kitchen",
+      "text": "Our gift vouchers can be used for any workshop, from Italian bread making to bagels and pretzels. Choose a set amount or a specific class.",
+      "image": "/images/thumbs-up.jpg",
+      "image_alt": "Two friends giving a thumbs up after their baking class",
+      "bullets": [
+        "Valid for 12 months from purchase",
+        "Redeemable on any workshop",
+        "Delivered instantly by email"
+      ],
+      "stats": [],
+      "button": { "label": "Enquire Now", "link": "/contact" },
+      "link": { "label": "View Workshops", "link": "/workshops" }
+    }
+  ],
+  "steps": {
+    "badge": "How it works",
+    "heading": "Gifting A Class Is Simple",
+    "text": "Buying a voucher takes just a few minutes.",
+    "button": "Enquire Now",
+    "steps": [
+      { "title": "Choose A Voucher", "text": "Pick a set amount or a specific workshop to gift." },
+      { "title": "We Send It Over", "text": "Receive a voucher code by email to print or forward on." },
+      { "title": "They Pick A Date", "text": "The lucky recipient books a class that suits them." },
+      { "title": "Time To Bake", "text": "They join us in the kitchen and take home their bakes." }
+    ]
+  }
+}

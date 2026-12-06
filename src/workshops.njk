@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+pageKey: workshops
+active: workshops
+permalink: workshops.html
+---
+{%- import "partials/sections.njk" as s with context -%}
+{{ s.pageHero(pages.workshops.hero) }}
+
+    <section class="section">
+      <div class="container">
+{{ s.offerBanner() }}
+{{ s.courseCards(collections.workshops) }}
+      </div>
+    </section>
+
+{{ s.steps(shared.booking_steps, icons.steps, "/book") }}
+
+{{ s.faqSection(faqs | selectattr("on_home")) }}
+
+{{ s.cta(shared.cta, "/book") }}
