@@ -15,14 +15,32 @@
   "what_you_bake": {
     "badge": "What you'll bake",
     "heading": "Pick A Class And Discover What You’ll Learn",
-    "text": "From your very first loaf to show-stopping pastries, here’s what you can learn in our kitchen.",
+    "text": "From your first loaf to show-stopping pastries, here’s what you can learn in our kitchen.",
     "cards": [
-      { "title": "Artisan Breads", "text": "Learn to mix, shape and bake sourdough, seeded loaves and crusty baguettes from scratch." },
-      { "title": "Pastries & Croissants", "text": "Master lamination and fold butter into dough for flaky croissants and pain au chocolat." },
-      { "title": "Cakes & Decorating", "text": "Bake light sponges, then learn the piping and finishing skills to make them shine." },
-      { "title": "Doughnuts & Sweet Treats", "text": "Make brioche doughnuts, cinnamon scrolls and sweet bakes, then fill and glaze them yourself." },
-      { "title": "Italian Breads & Pizza", "text": "Stretch focaccia, ciabatta and pizza dough, with plenty of olive oil along the way." },
-      { "title": "Kids Baking Classes", "text": "Fun, hands-on classes where young bakers learn the basics and take home their creations." }
+      {
+        "title": "Artisan Breads",
+        "text": "Learn to mix, shape and bake sourdough, seeded loaves and crusty baguettes from scratch."
+      },
+      {
+        "title": "Pastries & Croissants",
+        "text": "Master lamination and fold butter into dough for flaky croissants and pain au chocolat."
+      },
+      {
+        "title": "Cakes & Decorating",
+        "text": "Bake light sponges, then learn the piping and finishing skills to make them shine."
+      },
+      {
+        "title": "Doughnuts & Sweet Treats",
+        "text": "Make brioche doughnuts, cinnamon scrolls and sweet bakes, then fill and glaze them yourself."
+      },
+      {
+        "title": "Italian Breads & Pizza",
+        "text": "Stretch focaccia, ciabatta and pizza dough, with plenty of olive oil along the way."
+      },
+      {
+        "title": "Kids Baking Classes",
+        "text": "Fun, hands-on classes where young bakers learn the basics and take home their creations."
+      }
     ]
   },
   "upcoming": {
@@ -45,11 +63,23 @@
           "Take home everything you bake, plus the recipes"
         ],
         "stats": [
-          { "number": "8+", "label": "Beginner Classes" },
-          { "number": "3 hrs", "label": "Average Class Length" }
+          {
+            "number": "8+",
+            "label": "Beginner Classes"
+          },
+          {
+            "number": "3 hrs",
+            "label": "Average Class Length"
+          }
         ],
-        "button": { "label": "Book a Class", "link": "/book" },
-        "link": { "label": "View Workshops", "link": "/workshops" }
+        "button": {
+          "label": "Book a Class",
+          "link": "/book"
+        },
+        "link": {
+          "label": "View Workshops",
+          "link": "/workshops"
+        }
       },
       {
         "heading": "Masterclasses",
@@ -62,11 +92,23 @@
           "Perfect for keen home bakers wanting a challenge"
         ],
         "stats": [
-          { "number": "6+", "label": "Masterclasses" },
-          { "number": "8", "label": "Max Students Per Class" }
+          {
+            "number": "6+",
+            "label": "Masterclasses"
+          },
+          {
+            "number": "8",
+            "label": "Max Students Per Class"
+          }
         ],
-        "button": { "label": "Book a Class", "link": "/book" },
-        "link": { "label": "View Workshops", "link": "/workshops" }
+        "button": {
+          "label": "Book a Class",
+          "link": "/book"
+        },
+        "link": {
+          "label": "View Workshops",
+          "link": "/workshops"
+        }
       }
     ]
   },
