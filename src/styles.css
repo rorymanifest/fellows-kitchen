@@ -784,6 +784,11 @@ img.img-holder {
 .prose h2 { font-size: var(--text-24); letter-spacing: -0.48px; margin: 40px 0 12px; }
 .prose h2:first-child { margin-top: 0; }
 .prose p { margin-bottom: 16px; }
+.prose ul { margin: 0 0 16px; padding-left: 22px; }
+.prose li { margin-bottom: 8px; }
+.prose li::marker { color: var(--soft); }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose a { color: var(--black); text-decoration: underline; }
 
 /* ===== Footer ===== */
 .site-footer { padding: 40px 0 32px; }
