@@ -1,15 +1,17 @@
 ---
 title: Privacy Policy
 updated: 6 December 2026
-seo_description: How Fellows Bakery collects, uses and protects your personal information, and your rights under UK data protection law.
+seo_description: >-
+  How Fellows Bakery collects, uses and protects your personal information, and
+  your rights under UK data protection law.
 ---
 ## 1. Who we are
 
 This policy explains how Fellows Bakery ("we", "us", "our") collects and uses your personal information when you visit our website, book a workshop, buy a gift voucher or get in touch with us.
 
-Fellows Bakery is the trading name of [LEGAL BUSINESS NAME], Bowders Farm, Haywards Heath Road, Balcombe, West Sussex RH17 6QH. We are the "controller" of your personal information under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. [Our ICO registration number is ZXXXXXXX.]
+Fellows Bakery is the trading name of XX, Bowders Farm, Haywards Heath Road, Balcombe, West Sussex RH17 6QH. We are the "controller" of your personal information under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. \[Our ICO registration number is ZXXXXXXX.\]
 
-If you have any questions about this policy or your information, please contact us by email at info@fellowsbakeryschool.co.uk or by phone on 01444 891673.
+If you have any questions about this policy or your information, please contact us by email at [info@fellowsbakeryschool.co.uk](mailto:info@fellowsbakeryschool.co.uk) or by phone on 01444 891673.
 
 ## 2. The information we collect
 
@@ -48,11 +50,11 @@ We only share your information with trusted service providers who help us run ou
 - **Square**: our online booking and payment provider.
 - **Vercel**: hosts our website.
 - **Google**: provides the fonts used on our website. Your browser connects to Google's servers to load them, which shares your IP address with Google.
-- **[EMAIL PROVIDER, e.g. Microsoft or Google]**: provides our email service.
+- **\[EMAIL PROVIDER, e.g. Microsoft or Google\]**: provides our email service.
 - **Meta (Instagram and Facebook)**: if we post class photos on our social media pages.
 - **Our accountant and professional advisers**: where needed.
 
-We may also share information if the law requires it, for example with HM Revenue & Customs or the police.
+We may also share information if the law requires it, for example with HM Revenue &amp; Customs or the police.
 
 ## 5. International transfers
 
@@ -88,7 +90,7 @@ Under UK data protection law, you have the right to:
 - **data portability**: receive your information in a commonly used format, or have it sent to another organisation;
 - **withdraw your consent** at any time, where we rely on consent.
 
-Some of these rights only apply in certain circumstances. To use any of them, email us at info@fellowsbakeryschool.co.uk. There is usually no charge, and we will respond within one month.
+Some of these rights only apply in certain circumstances. To use any of them, email us at [info@fellowsbakeryschool.co.uk](mailto:info@fellowsbakeryschool.co.uk). There is usually no charge, and we will respond within one month.
 
 ## 9. Keeping your information safe
 
