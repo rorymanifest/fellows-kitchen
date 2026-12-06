@@ -11,7 +11,7 @@
   "rows": [
     {
       "heading": "Where It Started",
-      "text": "Add your origin story here. Where did the idea come from, who baked the first loaf, and how has the bakery grown since then?",
+      "text": "Insert origin story here. Where did the idea come from, who baked the first loaf, and how has the bakery grown since then?",
       "image": "/images/focaccia-tray.jpg",
       "image_alt": "A smiling student holding a tray of freshly baked bread",
       "bullets": [
@@ -20,8 +20,14 @@
         "Now baking for our community every single day"
       ],
       "stats": [],
-      "button": { "label": "", "link": "" },
-      "link": { "label": "", "link": "" }
+      "button": {
+        "label": "",
+        "link": ""
+      },
+      "link": {
+        "label": "",
+        "link": ""
+      }
     },
     {
       "heading": "What We Believe",
@@ -34,11 +40,23 @@
         "Baking knowledge is meant to be shared"
       ],
       "stats": [
-        { "number": "2015", "label": "Year Founded" },
-        { "number": "15+", "label": "Bakers In Our Team" }
+        {
+          "number": "2015",
+          "label": "Year Founded"
+        },
+        {
+          "number": "15+",
+          "label": "Bakers In Our Team"
+        }
       ],
-      "button": { "label": "See Our Workshops", "link": "/workshops" },
-      "link": { "label": "Contact Us", "link": "/contact" }
+      "button": {
+        "label": "See Our Workshops",
+        "link": "/workshops"
+      },
+      "link": {
+        "label": "Contact Us",
+        "link": "/contact"
+      }
     },
     {
       "heading": "Our Home At Bowders Farm",
@@ -51,8 +69,14 @@
         "Easy to reach from Haywards Heath and Ardingly"
       ],
       "stats": [],
-      "button": { "label": "Get Directions", "link": "https://www.google.com/maps/search/?api=1&query=Bowders+Farm+Haywards+Heath+Road+Balcombe+RH17+6QH" },
-      "link": { "label": "Contact Us", "link": "/contact" }
+      "button": {
+        "label": "Get Directions",
+        "link": "https://www.google.com/maps/search/?api=1&query=Bowders+Farm+Haywards+Heath+Road+Balcombe+RH17+6QH"
+      },
+      "link": {
+        "label": "Contact Us",
+        "link": "/contact"
+      }
     }
   ]
 }
