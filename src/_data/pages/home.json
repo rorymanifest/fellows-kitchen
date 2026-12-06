@@ -10,12 +10,12 @@
     "button": "Book a Class",
     "second_button": "View Workshops",
     "story_heading": "The Story Of Our Bread School",
-    "story_text": "Fellows Bakery began with a single oven and a love of real bread. Today we share that craft with home bakers in small, hands on classes."
+    "story_text": "Fellows Bakery began with a single oven and a love of real bread. Today we share that craft with home bakers in small, hands-on classes."
   },
   "what_you_bake": {
     "badge": "What you'll bake",
     "heading": "Pick A Class And Discover What You’ll Learn",
-    "text": "From your first loaf to show-stopping pastries, here’s what you can learn in our kitchen.",
+    "text": "From your first loaf to show-stopping pastries, here’s what you can learn in our workshops.",
     "cards": [
       {
         "title": "Artisan Breads",
